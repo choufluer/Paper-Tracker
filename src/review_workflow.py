@@ -43,16 +43,16 @@ def read_feedback(path: Path) -> dict[str, dict[str, str]]:
         if reader.fieldnames != list(FEEDBACK_FIELDS):
             raise ValueError(f"{path} must have columns: {', '.join(FEEDBACK_FIELDS)}")
         rows: dict[str, dict[str, str]] = {}
-        for row in reader:
+        for line_number, row in enumerate(reader, start=2):
             key = (row.get("arxiv_id") or "").strip()
             if not key or key in rows:
-                raise ValueError(f"{path} contains a blank or duplicate arXiv ID")
+                raise ValueError(f"{path}:{line_number} contains a blank or duplicate arXiv ID")
             rating = (row.get("rating") or "").strip()
             archive = (row.get("archive") or "").strip().lower()
             if rating and (not rating.isdigit() or int(rating) > 5):
-                raise ValueError(f"Invalid rating for {key}: use 0–5 or blank")
+                raise ValueError(f"Invalid rating in {path}:{line_number} for {key}: use 0–5 or blank; edit feedback in the local page")
             if archive not in ("", "yes", "no"):
-                raise ValueError(f"Invalid archive value for {key}: use yes, no, or blank")
+                raise ValueError(f"Invalid archive in {path}:{line_number} for {key}: use yes, no, or blank; edit feedback in the local page")
             rows[key] = {name: (row.get(name) or "") for name in FEEDBACK_FIELDS}
             rows[key]["archive"] = archive
     return rows

@@ -90,3 +90,6 @@ def test_report_generation_without_zotero(tmp_path: Path) -> None:
     assert "Robotics research" in report
     assert "archive=yes" in report
     assert last_successful_run(paths["state"] / "last_success.json", datetime.now(timezone.utc), topic.fingerprint)
+    from review_workflow import read_feedback
+    row = read_feedback(tmp_path / "feedback.csv")["2401.00001"]
+    assert row["rating"] == row["archive"] == row["notes"] == ""
