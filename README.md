@@ -1,5 +1,7 @@
 # Paper Tracker
 
+[English](README.en.md)
+
 Paper Tracker 是一个可配置的 arXiv 论文追踪工具。项目根据用户定义的研究方向检索论文，通过固定规则或可选的模型复筛生成 Markdown 报告，并将推荐论文的 PDF 保存到本地。用户可以通过反馈文件记录阅读偏好，并决定是否将论文归档到 Zotero。
 
 ![Paper Tracker 手绘工作流程图](assets/workflow-handdrawn.png)
@@ -20,7 +22,7 @@ Copy-Item config.example.yaml config.yaml
 python src/main.py --mode dry-run
 ```
 
-macOS 和 Linux 用户可将第二条命令改为 `cp config.example.yaml config.yaml`。首次运行前，应先编辑 `config.yaml` 中的研究方向。`config.yaml`、反馈文件、报告、PDF 和运行状态均为本地数据，不应提交到公开仓库。
+macOS 和 Linux 用户可将第二条命令改为 `cp config.example.yaml config.yaml`。首次运行前，应先编辑 `config.yaml` 中的研究方向。`config.yaml`、反馈文件、报告、PDF 和运行状态均为本地数据，不提交到公开仓库。
 
 ## 配置研究方向
 
