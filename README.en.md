@@ -89,6 +89,23 @@ Reports are saved in `reports/`, and recommended papers' PDFs are saved in `pape
 
 The program adds a paper to `feedback.csv` only when it is **recommended and its local PDF passes validation**. Repeated runs do not overwrite existing ratings, notes, or archiving decisions. The feedback fields work as follows:
 
+You can edit feedback without changing the CSV directly. Run this command from the project directory when you want to provide feedback:
+
+```powershell
+python src/feedback_editor.py
+```
+
+On Windows, you can install a Start Menu shortcut for the current user once from the project directory:
+
+```powershell
+.\install_feedback_shortcut.ps1 -Preview  # Check the Python and project paths first
+.\install_feedback_shortcut.ps1           # Install; run again after moving the project
+```
+
+Then press **Win → type PTF → Enter** to open the feedback page without remembering the Python command. The shortcut keeps a terminal window open; press `Ctrl+C` or close the window to stop the editor. It does not create a background service for scheduled tracking. To remove the shortcut, run `.\install_feedback_shortcut.ps1 -Remove`. If it does not appear in Start Menu search immediately, try again later or check the current user's Start Menu Programs folder.
+
+The command opens a local browser page where you can choose a blank rating or a score from 0 to 5, enter notes, and select a blank, `yes`, or `no` archiving decision for each paper. The page binds only to `127.0.0.1` and runs on demand; it does not need to be open during scheduled tracking. Newly downloaded and validated recommendations enter the feedback file with blank values. Saved ratings and notes inform the next model review, while `archive=yes` is processed on the next production run. Press `Ctrl+C` to stop the editor. If an older CSV contains invalid values, the page requires you to correct them explicitly. If a tracking run changes the CSV while the page is open, refresh before saving. You may still edit the CSV manually when the page is closed, but the program rejects invalid values.
+
 | Field | Meaning |
 |---|---|
 | `rating` | A score from 0 to 5, or blank; used as a preference reference in later model reviews |
