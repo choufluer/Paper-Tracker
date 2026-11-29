@@ -120,7 +120,7 @@ Zotero 默认关闭。如需启用，在本地 `config.yaml` 中配置：
 zotero:
   enabled: true
   cli_path: zotero-cli
-  collection_key: 你的_collection_key
+  collection_key: your_collection_key
 ```
 
 用户也可以在初始部署时提供目标 collection，让部署 agent 完成配置。归档仅处理显式标记为 `archive=yes` 的论文，并在归档前核验 `papers/` 中的 PDF。文件缺失或无效时，归档决定保留待处理状态，不会临时下载后直接写入 Zotero。已成功处理的记录保存在 `state/archived_feedback.json`，用于避免重复归档。
