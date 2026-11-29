@@ -1,0 +1,16 @@
+config.yaml
+feedback.csv
+.agents/
+reports/
+logs/
+state/
+papers/
+.tracker_tmp/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,62 @@
+# Copy to config.yaml and replace this neutral example with your research direction.
+# arXiv queries control recall; required groups are a hard gate in all four modes.
+topic:
+  name: Robotics research
+  queries:
+    - 'all:robotics AND all:learning'
+    - 'all:robot AND all:planning'
+  rules:
+    - name: robotics
+      weight: 5
+      terms: [robot, robotics, robotic]
+    - name: learning
+      weight: 3
+      terms: [learning, policy, reinforcement]
+    - name: planning
+      weight: 3
+      terms: [planning, navigation, manipulation]
+  # Each group requires at least one matching rule. All groups must match.
+  required_rule_groups:
+    - [robotics]
+    - [learning, planning]
+  # Model candidates may be broader than fixed-rule recommendations.
+  model_candidate_minimum_score: 5
+  rules_recommend_minimum_score: 8
+  # A/B/C describe only rule relevance, never paper quality.
+  tier_b_score: 9
+  tier_a_score: 11
+search:
+  days_back: 7
+  max_arxiv_results: 500
+  page_size: 100
+  request_timeout_seconds: 30
+  request_retries: 3
+  missed_run_overlap_hours: 24
+filter:
+  # Maximum recommended PDFs per run, regardless of review mode.
+  max_archive_per_run: 5
+review:
+  mode: rules  # rules | api | local | codex
+  feedback_file: feedback.csv
+  max_candidates: 25
+  max_full_text: 5
+  max_full_text_pages: 5
+  max_full_text_chars: 18000
+  api:
+    base_url: https://api.openai.com/v1
+    model: gpt-4.1-mini
+    api_key_env: PAPER_TRACKER_API_KEY
+    timeout_seconds: 120
+  local:
+    base_url: http://127.0.0.1:11434/v1
+    model: your-local-model
+    timeout_seconds: 120
+zotero:
+  enabled: false
+  # When enabled, set cli_path and collection_key in local config.yaml.
+paths:
+  reports: reports
+  logs: logs
+  temp: .tracker_tmp
+  state: state
+  papers: papers
