@@ -4,7 +4,7 @@
 
 Paper Tracker is a configurable arXiv paper tracking tool. It searches for papers in a user-defined research area, generates Markdown reports using fixed rules or optional model-based review, and saves PDFs of recommended papers locally. Users can record their reading preferences in a feedback file and decide whether to archive papers in Zotero.
 
-![Hand-drawn Paper Tracker workflow](Paper-Tracker/assets/workflow-handdrawn-en.png)
+![Hand-drawn Paper Tracker workflow](assets/workflow-handdrawn-en.png)
 
 The project currently supports arXiv as its paper source and can be run manually or on an optional weekly schedule.
 
